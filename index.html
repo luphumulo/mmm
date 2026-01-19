@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Booking</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f4f6f8; margin:0; scroll-behavior:smooth; }
+    header { background:#111; color:#fff; padding:20px; text-align:center; position:sticky; top:0; z-index:10; }
+    header a { color:#fff; margin:0 10px; text-decoration:none; font-weight:bold; }
+
+    /* Landing Page */
+    .hero {
+      height:90vh;
+      background:linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d');
+      background-size:cover;
+      background-position:center;
+      color:#fff;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:20px;
+    }
+    .hero h1 { font-size:3rem; margin-bottom:10px; }
+    .hero p { font-size:1.2rem; max-width:600px; }
+    .hero button {
+      margin-top:20px;
+      padding:15px 30px;
+      font-size:1rem;
+      background:#fff;
+      color:#000;
+      border:none;
+      border-radius:8px;
+      cursor:pointer;
+    }
+    .hero button:hover { background:#ddd; }
+
+    .features {
+      max-width:1100px;
+      margin:60px auto;
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+      gap:20px;
+      padding:0 20px;
+    }
+    .feature { background:#fff; padding:25px; border-radius:12px; box-shadow:0 10px 25px rgba(0,0,0,0.1); text-align:center; }
+
+    /* Booking Section */
+    .container { max-width:1100px; margin:30px auto; display:grid; grid-template-columns:2fr 1fr; gap:20px; padding:0 20px; }
+    .card { background:#fff; padding:20px; border-radius:10px; box-shadow:0 10px 25px rgba(0,0,0,0.1); }
+    h2 { margin-top:0; }
+    input, select, button { width:100%; padding:12px; margin:8px 0; border-radius:6px; border:1px solid #ccc; }
+    button { background:#000; color:#fff; border:none; cursor:pointer; }
+    button:hover { background:#333; }
+
+    /* Chatbot */
+    .chatbox { display:flex; flex-direction:column; height:400px; }
+    .messages { flex:1; overflow-y:auto; border:1px solid #ddd; padding:10px; margin-bottom:10px; }
+    .msg { margin:6px 0; }
+    .bot { color:#000; }
+    .user { color:#007bff; text-align:right; }
+
+    footer { background:#111; color:#fff; text-align:center; padding:20px; margin-top:60px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <span>Smart Booking</span>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#features">Features</a>
+    <a href="#booking">Booking</a>
+  </nav>
+</header>
+
+<!-- Landing Page -->
+<section class="hero" id="home">
+  <h1>Book Smarter. Pay Faster.</h1>
+  <p>An all-in-one booking platform with instant payments and a smart chat assistant.</p>
+  <button onclick="document.getElementById('booking').scrollIntoView()">Get Started</button>
+</section>
+
+<section class="features" id="features">
+  <div class="feature">
+    <h3>📅 Easy Booking</h3>
+    <p>Book services in seconds with a clean and simple form.</p>
+  </div>
+  <div class="feature">
+    <h3>💳 Secure Payments</h3>
+    <p>Integrated payment flow ready for Stripe or PayFast.</p>
+  </div>
+  <div class="feature">
+    <h3>🤖 Smart Chat</h3>
+    <p>Instant answers about pricing, availability, and bookings.</p>
+  </div>
+</section>
+
+<!-- Booking Section -->
+<section id="booking">
+  <div class="container">
+
+    <div class="card">
+      <h2>Make a Booking</h2>
+      <form id="bookingForm">
+        <input type="text" id="name" placeholder="Full Name" required />
+        <input type="email" id="email" placeholder="Email" required />
+        <select id="service" required>
+          <option value="">Select Service</option>
+          <option value="Wedding MC">Wedding MC</option>
+          <option value="Corporate Event">Corporate Event</option>
+          <option value="Birthday Party">Birthday Party</option>
+        </select>
+        <input type="date" id="date" required />
+        <button type="submit">Proceed to Payment</button>
+      </form>
+      <p id="bookingStatus"></p>
+    </div>
+
+    <div class="card chatbox">
+      <h2>Chat Assistant</h2>
+      <div class="messages" id="messages"></div>
+      <input type="text" id="userInput" placeholder="Ask me anything..." />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Smart Booking. All rights reserved.</p>
+</footer>
+
+<script>
+  document.getElementById('bookingForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    document.getElementById('bookingStatus').innerText = 'Redirecting to payment gateway...';
+    setTimeout(() => {
+      alert('Payment successful (demo)');
+      document.getElementById('bookingStatus').innerText = 'Booking confirmed!';
+    }, 1500);
+  });
+
+  const messages = document.getElementById('messages');
+
+  function sendMessage() {
+    const input = document.getElementById('userInput');
+    const text = input.value.trim();
+    if (!text) return;
+
+    addMessage(text, 'user');
+    input.value = '';
+
+    setTimeout(() => {
+      let reply = 'I can help with bookings, prices, and availability.';
+      if (text.toLowerCase().includes('price')) reply = 'Our prices start from R1500.';
+      if (text.toLowerCase().includes('book')) reply = 'Scroll down and complete the booking form.';
+      if (text.toLowerCase().includes('payment')) reply = 'We accept card and EFT payments.';
+      addMessage(reply, 'bot');
+    }, 800);
+  }
+
+  function addMessage(text, type) {
+    const div = document.createElement('div');
+    div.className = 'msg ' + type;
+    div.innerText = text;
+    messages.appendChild(div);
+    messages.scrollTop = messages.scrollHeight;
+  }
+</script>
+
+</body>
+</html>
